@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Competition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <aside class="intro">
+            <div class="small-title"><span class="square"></span> QUIZ CLUB</div>
+            <h1>Quiz<br><em>Competition.</em></h1>
+            <p class="intro-text">Pick your subject, choose a level and give it your best shot.</p>
+
+            <div class="info-box">
+                <span class="info-number">10</span>
+                <span>questions<br>per round</span>
+                <span class="info-line"></span>
+                <span class="info-number">02</span>
+                <span>subjects<br>to explore</span>
+            </div>
+            <div class="corner-mark" aria-hidden="true">Q<span>.</span></div>
+        </aside>
+
+        <div class="content">
+            <!-- The start page -->
+            <section id="startScreen" class="screen">
+                <div class="step-label">GET READY <span>01 / 03</span></div>
+                <h2>Before we begin</h2>
+                <p class="hint">Three quick things, then you're in.</p>
+
+                <div class="field">
+                    <label for="subject"><span>01</span> Choose your subject</label>
+                    <select id="subject">
+                        <option value="">Select a subject</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="General Knowledge">General Knowledge</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="difficulty"><span>02</span> Choose your level</label>
+                    <select id="difficulty">
+                        <option value="">Select a level</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="playerName"><span>03</span> What's your name?</label>
+                    <input id="playerName" type="text" maxlength="30" placeholder="Enter your name" autocomplete="name">
+                </div>
+
+                <p id="startError" class="error" role="alert"></p>
+                <button id="startBtn" class="main-btn">Let's begin <span aria-hidden="true">→</span></button>
+            </section>
+
+            <section id="quizScreen" class="screen hidden">
+                <div class="step-label">QUESTION ROUND <span id="questionCount"></span></div>
+                <p id="quizInfo" class="quiz-info"></p>
+                <div class="progress"><div id="progressFill"></div></div>
+                <h2 id="questionText" class="question-text"></h2>
+                <div id="options" class="options"></div>
+                <p id="answerError" class="error" role="alert"></p>
+                <button id="nextBtn" class="main-btn">Next question <span aria-hidden="true">→</span></button>
+            </section>
+
+            <!-- Result is shown only after all ten questions -->
+            <section id="resultScreen" class="screen hidden">
+                <div class="step-label">ROUND COMPLETE <span>03 / 03</span></div>
+                <h2>Here's how you did.</h2>
+                <p id="resultName" class="result-name"></p>
+                <p id="resultDetails" class="hint"></p>
+                <div class="score-area">
+                    <div class="score-label">YOUR SCORE</div>
+                    <div id="finalScore" class="score"></div>
+                    <p id="resultMessage" class="result-message"></p>
+                </div>
+                <button id="playAgainBtn" class="main-btn">Play another round <span aria-hidden="true">↗</span></button>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
